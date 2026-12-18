@@ -1,6 +1,6 @@
 name: Second Workflow
 on: 
-    push: #this allows workflow to run after pushing itself
+    #push: #this allows workflow to run after pushing itself
     workflow_dispatch:  #this allows workflow to have manually run button also
 jobs:
     hello-job:

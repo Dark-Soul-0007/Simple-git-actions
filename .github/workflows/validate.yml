@@ -1,5 +1,5 @@
 name: Validate files
-on: push #triggering event
+on: workflow_dispatch #triggering event
 jobs:
     validate-file:  #name of the job
         runs-on: Ubuntu-latest  #virtual machine(VM) to setup the code for running it

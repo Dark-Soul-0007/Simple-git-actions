@@ -1,0 +1,32 @@
+name: Jobs Test
+on: workflow_dispatch #triggering event
+jobs: #by default jobs run parallely but we can make them sequential using need: [job1,job2,...]
+    validate-html-file:  #name of job
+        runs-on: Ubuntu-latest  #VM
+        steps:
+          - name: get-repo-code #name of step
+            uses: actions/checkout@v4  #download this repo code in the VM
+
+          - name: validate html file 
+            run: test -f index.html #shell script to check whether file exist or not
+
+    validate-js-file:
+        runs-on: Ubuntu-latest
+        steps:
+          - name: get-repo-code 
+            uses: actions/checkout@v4
+
+          - name: validate js file 
+            run: test -f script.js 
+
+    validate-code:  
+        runs-on: Ubuntu-latest
+        steps:
+          - name: get-repo-code
+            uses: actions/checkout@v4
+
+          - name: validate html code
+            run: npx htmlhint index.html #shell script to check whether the code is valid or not inside this file
+
+          - name: validate js code
+            run: node --check script.js
