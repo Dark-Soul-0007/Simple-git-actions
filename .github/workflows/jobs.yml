@@ -19,7 +19,8 @@ jobs: #by default jobs run parallely but we can make them sequential using need:
           - name: validate js file 
             run: test -f script.js 
 
-    validate-code:  
+    validate-code:
+        needs: [validate-html-file,validate-js-file] #this job will only run after the completion of above two jobs
         runs-on: Ubuntu-latest
         steps:
           - name: get-repo-code
