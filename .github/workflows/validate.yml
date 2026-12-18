@@ -12,3 +12,5 @@ jobs:
 
           - name: validate js file #name of the step
             run: test -f script.js #shell script to check whether file exist or not
+          - name: validate js code #name of the step
+            run: node --check script.js #shell script to check whether the code is valid or not inside this file
