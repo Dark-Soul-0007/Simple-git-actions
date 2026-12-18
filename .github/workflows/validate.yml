@@ -8,7 +8,7 @@ jobs:
             uses: actions/checkout@v4  #download this repo code in the VM
 
           - name: validate html file #name of the step
-            run: test -f home.html #shell script to check whether file exist or not
+            run: test -f index.html #shell script to check whether file exist or not
 
           - name: validate js file #name of the step
             run: test -f script.js #shell script to check whether file exist or not
