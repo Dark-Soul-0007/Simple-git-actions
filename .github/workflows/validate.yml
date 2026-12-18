@@ -1,0 +1,14 @@
+name: Validate files
+on: push #triggering event
+jobs:
+    validate-file:  #name of the job
+        runs-on: Ubuntu-latest  #virtual machine(VM) to setup the code for running it
+        steps:
+          - name: get-repo-code #name of the step
+            uses: actions/checkout@v4  #download this repo code in the VM
+
+          - name: validate html file #name of the step
+            run: test -f index.html #shell script to check whether file exist or not
+
+          - name: validate js file #name of the step
+            run: test -f script.js #shell script to check whether file exist or not
