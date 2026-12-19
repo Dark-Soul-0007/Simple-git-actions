@@ -1,5 +1,9 @@
 name: Jobs Test
-on: push #triggering event
+on:
+  workflow_run:
+    workflows: [First Workflow] #name of the dependent workflows
+    types:
+      - completed
 jobs: #by default jobs run parallely but we can make them sequential using need: [job1,job2,...]
     validate-html-file:  #name of job
         runs-on: Ubuntu-latest  #VM
