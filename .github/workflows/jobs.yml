@@ -6,6 +6,8 @@ on:
       - completed
 jobs: #by default jobs run parallely but we can make them sequential using need: [job1,job2,...]
     validate-html-file:  #name of job
+    #condition on jobs should be applied to each job like below to see it's effect otherwise rest will run without checking the condition
+        if: ${{github.event.workflow_run.conclusion=='success'}} #this is the condition that ensures workflow that runs before this job was succeeded then only this job will run.
         runs-on: Ubuntu-latest  #VM
         steps:
           - name: get-repo-code #name of step
@@ -15,6 +17,7 @@ jobs: #by default jobs run parallely but we can make them sequential using need:
             run: test -f index.html #shell script to check whether file exist or not
 
     validate-js-file:
+        if: ${{github.event.workflow_run.conclusion=='success'}} #this is the condition that ensures workflow that runs before this job was succeeded then only this job will run.
         runs-on: Ubuntu-latest
         steps:
           - name: get-repo-code 
@@ -24,6 +27,7 @@ jobs: #by default jobs run parallely but we can make them sequential using need:
             run: test -f script.js 
 
     validate-code:
+        if: ${{github.event.workflow_run.conclusion=='success'}} #this is the condition that ensures workflow that runs before this job was succeeded then only this job will run.
         needs: [validate-html-file,validate-js-file] #this job will only run after the completion of above two jobs
         runs-on: Ubuntu-latest
         steps:
