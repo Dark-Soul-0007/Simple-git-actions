@@ -27,7 +27,6 @@ jobs: #by default jobs run parallely but we can make them sequential using need:
             run: test -f script.js 
 
     validate-code:
-        if: ${{github.event.workflow_run.conclusion=='success'}} #this is the condition that ensures workflow that runs before this job was succeeded then only this job will run.
         needs: [validate-html-file,validate-js-file] #this job will only run after the completion of above two jobs
         runs-on: Ubuntu-latest
         steps:
